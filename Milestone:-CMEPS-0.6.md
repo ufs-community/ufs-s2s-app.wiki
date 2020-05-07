@@ -8,15 +8,24 @@ A description of the previous milestone ([CMEPS 0.5](https://github.com/ESCOMP/U
 
 This section lists the improvements since the previous milestone:
 
+- Driver:
+   - S2S is running with the NEMS driver (same as used by all UFS applications), whereas in the previous version it was running with the CIME driver
+
 - FV3: 
    - fractional branch was merged into develop branch
    - no longer use mediator calculated fluxes - NEMS Mediator was giving mixed ocean/ice flux - this has been removed completely
    - 
 
+- CICE5:
+   - S2S is running with EMC's CICE5 whereas the previous milestone was running with CICE5 from NCAR - the NUOPC caps were significantly different and there were some different science options
+
 - CMEPS:
    - application-specific fields exchange specification (esmFldsExchange_nems.F90) and YAML NUOPC field dictionary - this permits independent expression of coupling exchanges and mapping for each application using CMEPS - removed a lot of extra "if" logic when it was combined - easier to read and document
-
-
+   - the configuration file (nems.configure) has been greatly simplified, removing all of the unused attributes - read by the nems driver and passed to CMEPS by the driver
+ 
+- Restarts:
+   - Previous version may not have been warm-start reproducible
+   - Previous version did not support restarting the coupled systems 
 
 ## Limitations/Known Bugs
 
