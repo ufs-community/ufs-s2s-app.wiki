@@ -26,11 +26,16 @@ This section lists the improvements since the previous milestone:
 - Restarts:
    - Previous version may not have been warm-start reproducible (need to check git logs)
    - Previous version did not support restarting the coupled system, except for a special sequence ("cold 2") which used the same initial conditions as the cold-start except the mediator read in an initial set of fluxes
-   - Full restart of the coupled system is now working with UFS Atmosphere, MOM6, CICE5, and CMEPS.
+   - Full restart of the coupled system is now working with UFS Atmosphere, MOM6, CICE5, and CMEPS.  This means that a continuous run gives the same history file output, for all components of the coupled system, as a run with a restart in the middle.
+      - A halo decomposition bug was found in MOM6 - on restart the signature of the grid decomposition was visible in model fields, e.g., temperature - the workaround was to turn off a Langmuir mixing parameterization; GFDL is looking into the actual source of the halo decomposition bug
+      - Updates to CICE: CESM's shortwave routine was swapped in to the EMC CICE5; halo regions were added to the restart file and read in during restart
+
+
 
 ## Limitations/Known Bugs
 
 - CMEPS is fully conservative, although this configuration has not been tested yet within S2S.
+- WaveWatch3 is included in the S2S application, but has not yet been thoroughly tested.  It is currently one-way coupled to the UFS Atmosphere.  (Waves two-way coupled will be used for next benchmark, but wave model is currently breaking reproducibility of restarts.)
 
 
 ## Supported Platforms
