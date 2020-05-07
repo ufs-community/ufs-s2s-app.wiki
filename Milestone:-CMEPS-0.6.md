@@ -8,9 +8,20 @@ A description of the previous milestone ([CMEPS 0.5](https://github.com/ESCOMP/U
 
 This section lists the improvements since the previous milestone:
 
+- FV3: 
+   - fractional branch was merged into develop branch
+   - no longer use mediator calculated fluxes - NEMS Mediator was giving mixed ocean/ice flux - this has been removed completely
+   - 
+
+- CMEPS:
+   - application-specific fields exchange specification (esmFldsExchange_nems.F90) and YAML NUOPC field dictionary - this permits independent expression of coupling exchanges and mapping for each application using CMEPS - removed a lot of extra "if" logic when it was combined - easier to read and document
+
 
 
 ## Limitations/Known Bugs
+
+- CMEPS is fully conservative, although this configuration has not been tested yet within S2S.
+
 
 ## Supported Platforms
 
