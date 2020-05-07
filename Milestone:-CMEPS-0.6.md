@@ -1,3 +1,5 @@
+# DRAFT Milestone - Page in Progress
+
 ## Overview
 
 In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple the model components in NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal (S2S) application. The model components included are the UFS Atmosphere, the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE5](https://buildmedia.readthedocs.org/media/pdf/cesmcice/latest/cesmcice.pdf)). 
@@ -8,13 +10,16 @@ A description of the previous milestone ([CMEPS 0.5](https://github.com/ESCOMP/U
 
 This section lists the improvements since the previous milestone:
 
+- Code:
+   - All component code is on GitHub in authoritative UFS repositories, pointing to develop or master branches - previously some code, e.g., FV3GFS was in private repositories
+   - CMEPS has been fully integrated as a Mediator option side-by-side with the NEMS Mediator to support a transition period and comparison of CMEPS against the NEMS Mediator
+
 - Driver:
    - S2S is running with the NEMS driver (same as used by all UFS applications), whereas in the previous version it was running with the CIME driver
 
 - FV3: 
    - fractional branch was merged into develop branch
    - no longer use mediator calculated fluxes - NEMS Mediator was giving mixed ocean/ice flux - this has been removed completely
-   - 
 
 - CICE5:
    - S2S is running with EMC's CICE5 whereas the previous milestone was running with CICE5 from NCAR - the NUOPC caps were significantly different and there were some different science options
@@ -26,9 +31,10 @@ This section lists the improvements since the previous milestone:
 - Restarts:
    - Previous version may not have been warm-start reproducible (need to check git logs)
    - Previous version did not support restarting the coupled system, except for a special sequence ("cold 2") which used the same initial conditions as the cold-start except the mediator read in an initial set of fluxes
-   - Full restart of the coupled system is now working with UFS Atmosphere, MOM6, CICE5, and CMEPS.  This means that a continuous run gives the same history file output, for all components of the coupled system, as a run with a restart in the middle.
+   - Full restart of the coupled system is now working with UFS Atmosphere, MOM6, CICE5, and CMEPS.  This means that a continuous run gives the same history file output, for all components of the coupled system, as a run with a restart in the middle.  Major changes to enable reproducible restarts include:
       - A halo decomposition bug was found in MOM6 - on restart the signature of the grid decomposition was visible in model fields, e.g., temperature - the workaround was to turn off a Langmuir mixing parameterization; GFDL is looking into the actual source of the halo decomposition bug
-      - Updates to CICE: CESM's shortwave routine was swapped in to the EMC CICE5; halo regions were added to the restart file and read in during restart
+      - Updates to CICE: CESM's shortwave routine was swapped in to the EMC CICE5 - this was leading to an issue with ice albedo not reproducing within the first timestep; halo regions were added to the restart file and read in during restart
+
 
 
 
@@ -43,3 +49,9 @@ This section lists the improvements since the previous milestone:
 ## Download, Build, and Run
 
 ## Validation
+
+
+## Notes
+- Common platform was critical (Cheyenne)
+- Ability to move history write in the run sequence allows for flexible debugging of model fields and to identify where reproducibility problems originate
+- The cprnc utility was critical
