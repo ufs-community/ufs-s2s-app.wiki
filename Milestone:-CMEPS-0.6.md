@@ -24,8 +24,9 @@ This section lists the improvements since the previous milestone:
    - the configuration file (nems.configure) has been greatly simplified, removing all of the unused attributes - read by the nems driver and passed to CMEPS by the driver
  
 - Restarts:
-   - Previous version may not have been warm-start reproducible
-   - Previous version did not support restarting the coupled systems 
+   - Previous version may not have been warm-start reproducible (need to check git logs)
+   - Previous version did not support restarting the coupled system, except for a special sequence ("cold 2") which used the same initial conditions as the cold-start except the mediator read in an initial set of fluxes
+   - Full restart of the coupled system is now working with UFS Atmosphere, MOM6, CICE5, and CMEPS.
 
 ## Limitations/Known Bugs
 
