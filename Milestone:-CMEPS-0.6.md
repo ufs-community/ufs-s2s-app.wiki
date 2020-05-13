@@ -6,7 +6,7 @@ In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](
 
 ## Updates Since CMEPS 0.5
 
-A description of the previous milestone ([CMEPS 0.5](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5)) is available on the [UFSCOMP wiki](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5).  That site is not deprecated since it was set up for prototyping purposes before the UFS S2S was brought to GitHub.
+A description of the previous milestone ([CMEPS 0.5](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5)) is available on the [UFSCOMP wiki](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5).  That site is deprecated since it was set up for prototyping purposes before the UFS S2S was brought to GitHub.
 
 This section lists the improvements since the previous milestone:
 
