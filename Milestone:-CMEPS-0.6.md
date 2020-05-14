@@ -4,7 +4,7 @@
 
 In this milestone, the Community Mediator for Earth Prediction Systems ([CMEPS](https://github.com/ESCOMP/CMEPS)) is used to couple the model components in NOAA's [Unified Forecast System (UFS)](https://www.weather.gov/sti/stimodeling_nggps_implementation) Subseasonal-to-Seasonal (S2S) application. The model components included are the UFS Atmosphere, the Modular Ocean Model ([MOM6](https://www.gfdl.noaa.gov/mom-ocean-model/)) and the Los Alamos sea ice model ([CICE5](https://buildmedia.readthedocs.org/media/pdf/cesmcice/latest/cesmcice.pdf)). 
 
-## Updates Since CMEPS 0.5
+## Changes Since CMEPS 0.5
 
 A description of the previous milestone ([CMEPS 0.5](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5)) is available on the [UFSCOMP wiki](https://github.com/ESCOMP/UFSCOMP/wiki/Milestone:-CMEPS-0.5).  That site is deprecated since it was set up for prototyping purposes before the UFS S2S was brought to GitHub.
 
@@ -40,6 +40,7 @@ This section lists the improvements since the previous milestone:
 
 ## Limitations/Known Bugs
 
+- The CIME workflow was available in the CMEPS 0.5 milestone but is not supported for this release.  This is due to (1) switching from NCAR's CICE5, which is CIME compliant to EMC's CICE5, which is not CIME compliant; and (2) moving to the ufs-community/ufs-s2s-app repository on GitHub, which has not been set up with any workflow.
 - CMEPS is fully conservative, although this configuration has not been tested yet within S2S.
 - WaveWatch3 is included in the S2S application, but has not yet been thoroughly tested.  It is currently one-way coupled to the UFS Atmosphere.  (Waves two-way coupled will be used for next benchmark, but wave model is currently breaking reproducibility of restarts.)
 
